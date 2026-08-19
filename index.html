@@ -1,11 +1,260 @@
-﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-    <meta charset="utf-8" />
-    <title></title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VideoManager — 캡처카드 2채널 녹화 · 2화면 동시 재생</title>
+<meta name="description" content="캡처카드 입력 2채널을 60fps MP4로 동시에 녹화하고, 저장한 영상을 서로 다른 모니터에 전체화면으로 동시 재생하는 Windows 프로그램입니다.">
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 32px 16px;
+        background: #14171c;
+        color: #d8dee6;
+        font: 14px/1.6 "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+        word-break: keep-all;
+    }
+
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        color: #00ff66;
+        letter-spacing: 0.5px;
+    }
+
+    .sub { margin: 0 0 6px; color: #6b7684; font-size: 13px; }
+
+    .meta {
+        margin: 0 0 28px;
+        color: #4d5663;
+        font-size: 12px;
+        font-family: Consolas, "D2Coding", monospace;
+    }
+
+    fieldset {
+        border: 1px solid #2a303a;
+        border-radius: 6px;
+        padding: 16px 18px;
+        margin: 0 0 16px;
+        background: #191d24;
+    }
+
+    legend { padding: 0 8px; color: #8b95a5; font-size: 12px; }
+
+    /* ---------- 다운로드 ---------- */
+    a.button {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #00ff66;
+        border-radius: 4px;
+        background: transparent;
+        color: #00ff66;
+        font-size: 15px;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    a.button:hover { background: #00ff66; color: #14171c; }
+
+    .filename {
+        display: block;
+        margin-top: 4px;
+        font-family: Consolas, "D2Coding", monospace;
+        font-size: 12px;
+        font-weight: normal;
+        opacity: .75;
+    }
+
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+    a.ghost {
+        flex: 1 1 auto;
+        padding: 9px 12px;
+        border: 1px solid #3a424f;
+        border-radius: 4px;
+        background: transparent;
+        color: #8b95a5;
+        font-size: 13px;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    a.ghost:hover { background: #3a424f; color: #d8dee6; }
+
+    .note { margin-top: 10px; color: #6b7684; font-size: 12px; }
+
+    /* ---------- 모드 ---------- */
+    .modes { display: flex; gap: 16px; }
+    .modes fieldset { flex: 1; margin: 0; }
+    @media (max-width: 620px) { .modes { flex-direction: column; } }
+
+    h2 { margin: 0 0 4px; font-size: 14px; color: #00ff66; }
+
+    .lead { margin: 0 0 12px; color: #6b7684; font-size: 12px; }
+
+    ul { margin: 0; padding-left: 18px; color: #8b95a5; font-size: 13px; }
+    li { margin: 5px 0; }
+    li b { color: #d8dee6; font-weight: bold; }
+
+    /* ---------- 준비물 ---------- */
+    dl { margin: 0; }
+    dl > div {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        gap: 12px;
+        padding: 9px 0;
+        border-top: 1px solid #2a303a;
+    }
+    dl > div:first-child { border-top: 0; padding-top: 0; }
+    dt { color: #6b7684; font-size: 12px; }
+    dd { margin: 0; color: #8b95a5; font-size: 13px; }
+    dd b { color: #d8dee6; font-weight: bold; }
+    @media (max-width: 620px) {
+        dl > div { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    /* ---------- 설치 순서 ---------- */
+    ol { margin: 0; padding-left: 20px; color: #8b95a5; font-size: 13px; }
+    ol li { margin: 8px 0; }
+    ol b { color: #d8dee6; font-weight: bold; }
+
+    code {
+        color: #8b95a5;
+        font-family: Consolas, "D2Coding", monospace;
+        font-size: 12px;
+    }
+
+    .hint {
+        margin-top: 24px;
+        color: #4d5663;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+    .hint code { color: #8b95a5; }
+    .hint a { color: #6b7684; }
+    .hint a:hover { color: #00ff66; }
+</style>
 </head>
 <body>
-    배포 페이지
+<div class="wrap">
+
+    <h1>VideoManager</h1>
+    <p class="sub">캡처카드 입력 2채널을 동시에 녹화하고, 저장한 영상을 서로 다른 모니터에 동시 재생합니다.</p>
+    <p class="meta" id="meta">Windows 10 · 11 (64비트)</p>
+
+    <fieldset>
+        <legend>다운로드</legend>
+        <a class="button" href="https://github.com/BH220/VideoManager/releases/latest/download/VideoManager-win-Setup.exe">
+            설치 파일 받기
+            <span class="filename">VideoManager-win-Setup.exe · 약 77MB</span>
+        </a>
+        <div class="links">
+            <a class="ghost" href="https://github.com/BH220/VideoManager/releases/latest/download/VideoManager-win-Portable.zip">포터블 (설치 없이)</a>
+            <a class="ghost" href="https://github.com/BH220/VideoManager/releases">전체 버전</a>
+            <a class="ghost" href="https://github.com/BH220/VideoManager">소스 코드</a>
+        </div>
+        <div class="note">.NET 런타임을 따로 설치할 필요가 없습니다. 설치에 관리자 권한이 필요하지 않습니다.</div>
+    </fieldset>
+
+    <div class="modes">
+        <fieldset>
+            <legend>모드 1</legend>
+            <h2>녹화</h2>
+            <p class="lead">캡처카드로 들어오는 두 영상을 각각 별도의 MP4로 저장합니다.</p>
+            <ul>
+                <li><b>2채널 동시 녹화</b> — 같은 시각에 함께 시작</li>
+                <li><b>60fps H.264 MP4</b> — 채널별 해상도 선택</li>
+                <li>영상만 저장 (소리 없음)</li>
+                <li>파일명 <code>yyyy-MM-dd_HH-mm-ss_1.mp4</code></li>
+                <li>1초에 한 프레임 미리보기</li>
+                <li>저장 폴더를 기억</li>
+            </ul>
+        </fieldset>
+        <fieldset>
+            <legend>모드 2</legend>
+            <h2>재생</h2>
+            <p class="lead">영상 2개를 원하는 모니터에 각각 전체화면으로 출력합니다.</p>
+            <ul>
+                <li><b>화면별 출력 지정</b> — 모니터를 골라 배정</li>
+                <li>재생 · 일시정지 · 중지 · 위치 탐색</li>
+                <li><b>묶음 반복</b> — 한쪽이 끝나면 둘 다 처음부터</li>
+                <li><b>화면 숨김</b> — Esc 두 번 연타로 해제</li>
+                <li>마지막에 재생한 파일을 기억</li>
+            </ul>
+        </fieldset>
+    </div>
+
+    <fieldset>
+        <legend>준비물</legend>
+        <dl>
+            <div>
+                <dt>운영체제</dt>
+                <dd><b>Windows 10 또는 11</b> (64비트)</dd>
+            </div>
+            <div>
+                <dt>실행 권한</dt>
+                <dd>실행할 때 <b>관리자 권한</b>을 요청합니다.</dd>
+            </div>
+            <div>
+                <dt>녹화</dt>
+                <dd><b>영상 입력 2개</b>를 제공하는 캡처카드. DirectShow 로 인식되는 장치를 씁니다.</dd>
+            </div>
+            <div>
+                <dt>재생</dt>
+                <dd>조작용 <b>주 모니터 1대</b> + 출력용 <b>외부 모니터 2대</b>.
+                    USB 그래픽(DisplayLink 계열)은 영상이 끊길 수 있어 권장하지 않습니다.</dd>
+            </div>
+        </dl>
+    </fieldset>
+
+    <fieldset>
+        <legend>설치와 업데이트</legend>
+        <ol>
+            <li><code>VideoManager-win-Setup.exe</code> 를 받아 실행합니다.</li>
+            <li>사용자 폴더에 설치되고 <b>바탕화면·시작 메뉴에 바로가기</b>가 생깁니다.</li>
+            <li>실행하면 <b>녹화 / 재생</b> 중 어떤 모드로 시작할지 물어봅니다.</li>
+            <li>새 버전이 나오면 <b>모드 선택 화면에서 알려줍니다.</b> 바뀐 부분만 내려받아
+                보통 <b>수백 KB</b>로 끝나고, 녹화·재생 중에는 업데이트하지 않습니다.</li>
+        </ol>
+    </fieldset>
+
+    <div class="hint">
+        <strong style="color:#6b7684">참고</strong><br>
+        녹화한 두 영상은 <code>_1.mp4</code> / <code>_2.mp4</code> 로 같은 시각 기준의 파일명이 붙습니다.<br>
+        재생 시 탐색 바는 항상 <code>영상 1</code> 의 길이를 기준으로 움직입니다.<br>
+        두 영상의 길이가 달라도, 한쪽이 끝나면 둘 다 함께 처음으로 돌아갑니다.<br>
+        <br>
+        BH Soft · <a href="https://github.com/BH220/VideoManager">github.com/BH220/VideoManager</a>
+    </div>
+
+</div>
+
+<script>
+    // 최신 릴리스 버전과 배포일을 표시한다. 실패하면 기본 문구를 유지한다.
+    (function () {
+        var el = document.getElementById('meta');
+        if (!el || !window.fetch) return;
+
+        fetch('https://api.github.com/repos/BH220/VideoManager/releases/latest', {
+            headers: { Accept: 'application/vnd.github+json' }
+        })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+                if (!j || !j.tag_name) return;
+                var parts = [j.tag_name, 'Windows 10 · 11 (64비트)'];
+                if (j.published_at) parts.push(new Date(j.published_at).toLocaleDateString('ko-KR'));
+                el.textContent = parts.join(' · ');
+            })
+            .catch(function () { /* 네트워크 오류는 무시 */ });
+    })();
+</script>
 </body>
 </html>
