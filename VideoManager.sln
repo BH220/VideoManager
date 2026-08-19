@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VideoManager", "VideoManager\VideoManager.csproj", "{4C3DC72D-02F3-4983-BDA3-7CFDE78639CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VideoManager.Core", "VideoManager.Core\VideoManager.Core.csproj", "{C2966C33-7A7E-4F26-B5BA-9A5B34C3A030}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0.Core", "0.Core", "{C8D5274F-AC00-46C7-1F8D-E88E81087A52}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1.Moudle", "1.Moudle", "{76A280D0-06C2-4F0B-BE4E-EFE8BB93490C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2.Execute", "2.Execute", "{5BD81BFD-2625-4129-85CC-65865160F152}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4C3DC72D-02F3-4983-BDA3-7CFDE78639CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C3DC72D-02F3-4983-BDA3-7CFDE78639CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C3DC72D-02F3-4983-BDA3-7CFDE78639CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C3DC72D-02F3-4983-BDA3-7CFDE78639CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2966C33-7A7E-4F26-B5BA-9A5B34C3A030}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2966C33-7A7E-4F26-B5BA-9A5B34C3A030}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2966C33-7A7E-4F26-B5BA-9A5B34C3A030}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2966C33-7A7E-4F26-B5BA-9A5B34C3A030}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4C3DC72D-02F3-4983-BDA3-7CFDE78639CF} = {5BD81BFD-2625-4129-85CC-65865160F152}
+		{C2966C33-7A7E-4F26-B5BA-9A5B34C3A030} = {C8D5274F-AC00-46C7-1F8D-E88E81087A52}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3AC69667-D99A-47A7-8985-4AA729C34795}
+	EndGlobalSection
+EndGlobal

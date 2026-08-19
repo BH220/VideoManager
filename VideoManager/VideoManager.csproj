@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- 모니터마다 배율이 다른 노트북에서 필수.
+		     SystemAware 로 두면 다른 배율의 모니터에 올라간 창을 Windows 가 비트맵으로
+		     늘려버려 영상이 찌그러지고 화면을 정확히 덮지 못한다. -->
+		<ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+		<AppVersion>1.0.0.0</AppVersion>
+		<!-- 내부 참조 버전 -->
+		<AssemblyVersion>$(AppVersion)</AssemblyVersion>
+		<!-- 파일 버전 -->
+		<FileVersion>$(AppVersion)</FileVersion>
+		<!-- 제품 버전 (긴 Git 정보 포함 방지) -->
+		<InformationalVersion>$(AppVersion)</InformationalVersion>
+		<ApplicationIcon>free-icon-videography-6878718.ico</ApplicationIcon>
+		<!-- 매니페스트는 SDK 기본값(asInvoker)을 사용한다.
+         requireAdministrator로 고정하지 않는 이유: AdminElevation이 런타임에
+         권한을 확인하고 스스로 runas 재시작을 하도록 하기 위함. -->
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <Content Include="free-icon-videography-6878718.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\VideoManager.Core\VideoManager.Core.csproj" />
+	</ItemGroup>
+</Project>
