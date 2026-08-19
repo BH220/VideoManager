@@ -30,4 +30,8 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\VideoManager.Core\VideoManager.Core.csproj" />
 	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Velopack" Version="1.2.0" />
+	</ItemGroup>
 </Project>

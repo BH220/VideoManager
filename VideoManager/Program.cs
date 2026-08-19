@@ -1,3 +1,4 @@
+using Velopack;
 using VideoManager.Core;
 
 namespace VideoManager;
@@ -7,6 +8,10 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        // 반드시 가장 먼저 호출한다. 설치·업데이트·제거 훅을 처리하고, 훅으로 실행된
+        // 경우에는 여기서 프로세스가 끝난다. UI 생성이나 권한 승격보다 앞서야 한다.
+        VelopackApp.Build().Run();
+
         ApplicationConfiguration.Initialize();
 
         // 이 프로그램은 항상 관리자 권한으로 동작한다. 권한이 없으면 스스로 승격 재시작한다.
