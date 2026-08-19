@@ -29,8 +29,14 @@ public sealed class PlaybackHistory
 /// 마지막 재생 목록을 파일에 남기고 다시 읽어 온다.
 /// </summary>
 /// <remarks>
-/// 실행 폴더가 아니라 사용자 로컬 앱 데이터에 저장한다. Program Files 등에 설치되면
-/// 실행 폴더에는 쓸 수 없기 때문이다.
+/// 저장 위치를 고를 때 두 가지를 피해야 한다.
+/// <list type="number">
+/// <item>실행 폴더 — Program Files 등에 설치되면 쓸 수 없다.</item>
+/// <item><c>%LOCALAPPDATA%\VideoManager</c> — Velopack 설치 폴더와 겹친다.
+///       설치·업데이트 때 Velopack 이 그 폴더를 정리해서 설정이 지워진다.
+///       (실제로 이 경로를 쓰다가 설치 한 번에 파일이 사라지는 것을 확인했다.)</item>
+/// </list>
+/// 그래서 Roaming 쪽의 별도 폴더에 둔다.
 /// </remarks>
 public static class PlaybackSettings
 {
@@ -40,10 +46,10 @@ public static class PlaybackSettings
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
-    /// <summary>기록 파일 경로.</summary>
+    /// <summary>기록 파일 경로. Velopack 설치 폴더와 겹치지 않는 곳이어야 한다.</summary>
     public static string FilePath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "VideoManager", "playback-last.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "BH Soft", "VideoManager", "playback-last.json");
 
     /// <summary>마지막 재생 목록을 읽는다. 없거나 읽지 못하면 <c>null</c>.</summary>
     public static PlaybackHistory? Load()
